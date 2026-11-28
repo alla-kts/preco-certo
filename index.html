@@ -1,0 +1,116 @@
+<!doctype html>
+  <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="Calculadora gratuita de preço de venda para pequenos empreendedores.">
+      <title>Preço Certo | Calculadora de preços</title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="style.css">
+    </head>
+      <body>
+        <main class="page">
+          <header class="page-header">
+            <p class="eyebrow">FERRAMENTA GRATUITA PARA PEQUENOS NEGÓCIOS!!</p>
+            <h1>Preço Certo</h1>
+            <p class="subtitle">Descubra quanto cobrar pelos seus produtos.</p>
+          </header>
+
+    <section class="calculator" aria-label="Calculadora de preço de venda">
+      <div class="result-panel">
+        <div class="wallet-art" aria-hidden="true">
+          <!-- desenho da carteira -->
+          <svg viewBox="0 0 320 260" role="img">
+            <defs>
+              <linearGradient id="walletFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e5eaf0"/>
+                <stop offset="1" stop-color="#cbd5e1"/>
+              </linearGradient>
+              <linearGradient id="coinFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8fe0b0"/>
+                <stop offset="1" stop-color="#39b99a"/>
+              </linearGradient>
+            </defs>
+            <path d="M82 104h153a22 22 0 0 1 22 22v76a22 22 0 0 1-22 22H82a25 25 0 0 1-25-25v-70a25 25 0 0 1 25-25Z"
+                  fill="url(#walletFill)" stroke="#aebbc9" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M58 133h-9a19 19 0 0 0-19 19v28a19 19 0 0 0 19 19h9"
+                  fill="#dce4ec" stroke="#aebbc9" stroke-width="5"/>
+            <path d="M207 104V87a18 18 0 0 0-18-18H96" fill="none" stroke="#aebbc9" stroke-width="5" stroke-linecap="round"/>
+            <path d="M211 144h46v43h-46a21 21 0 0 1 0-43Z" fill="#f5f7fa" stroke="#aebbc9" stroke-width="5"/>
+            <circle cx="222" cy="165" r="5" fill="#7f91a5"/>
+            <circle cx="145" cy="47" r="29" fill="url(#coinFill)" stroke="#39ad91" stroke-width="4"/>
+            <circle cx="145" cy="47" r="21" fill="none" stroke="#e8fff2" stroke-width="2.5"/>
+            <path d="M151 32c-3-3-7-4-11-2-7 3-7 11 1 14l8 3c8 3 7 11 0 14-5 2-11 1-15-3m10-33v43"
+                  fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M145 80v17m-8-8 8 8 8-8" fill="none" stroke="#48b99a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M270 70l8-8m-1 19 12-2M68 65l-9-8" fill="none" stroke="#b5c3d1" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="result-label">PREÇO SUGERIDO POR UNIDADE</p>
+        <output id="priceResult" class="price-result" aria-live="polite">R$ 0,00</output>
+        <p id="resultCaption" class="result-caption">Preencha os dados ao lado e toque em calcular.</p>
+
+        <div class="result-details" id="resultDetails" hidden>
+          <div><span>Custo por unidade</span><strong id="unitCostResult">R$ 0,00</strong></div>
+          <div><span>Lucro estimado por unidade</span><strong id="profitResult">R$ 0,00</strong></div>
+        </div>
+        <p class="small-note">Dica extra - Sempre considere todos os custos do seu negócio antes de definir o preço final.</p>
+      </div>
+
+      <form class="form-panel" id="priceForm" novalidate>
+        <div class="form-heading">
+          <span class="step-dot">01</span>
+          <div>
+            <h2>Informe seus custos</h2>
+            <p>Use valores referentes ao mesmo lote de produção.</p>
+          </div>
+        </div>
+
+        <label for="totalCost">Custo total (R$)</label>
+        <input id="totalCost" name="totalCost" type="text" inputmode="decimal" placeholder="Ex.: 30,00" autocomplete="off">
+
+        <label for="quantity">Quantidade de unidades</label>
+        <input id="quantity" name="quantity" type="number" min="1" step="1" placeholder="Ex.: 10">
+
+        <div class="form-heading method-heading">
+          <span class="step-dot">02</span>
+          <div>
+            <h2>Como deseja calcular?</h2>
+            <p>Escolha uma forma de definir seu ganho.</p>
+          </div>
+        </div>
+
+        <div class="method-switch" role="group" aria-label="Método de cálculo">
+          <button class="method-button active" type="button" data-method="profit" aria-pressed="true">Lucro por unidade</button>
+          <button class="method-button" type="button" data-method="margin" aria-pressed="false">Margem (%)</button>
+        </div>
+
+        <div id="profitField" class="dynamic-field">
+          <label for="desiredProfit">Quanto deseja ganhar por unidade? (R$)</label>
+          <input id="desiredProfit" type="text" inputmode="decimal" placeholder="Ex.: 2,00" autocomplete="off">
+          <p class="field-help">O valor informado será somado ao custo de cada unidade.</p>
+        </div>
+
+        <div id="marginField" class="dynamic-field" hidden>
+          <label for="desiredMargin">Qual margem deseja obter? (%)</label>
+          <input id="desiredMargin" type="number" min="0" max="99.99" step="0.01" placeholder="Ex.: 30">
+          <p class="field-help">A margem é a parte do preço de venda que corresponde ao lucro, antes de outros gastos não incluídos no custo.</p>
+        </div>
+
+        <p class="error-message" id="errorMessage" role="alert"></p>
+        <button class="calculate-button" type="submit">Calcular preço <span aria-hidden="true">→</span></button>
+        <button class="reset-button" type="reset">Limpar campos</button>
+        <p class="privacy-note">Todos os valores são calculados no navegadr</p>
+      </form>
+    </section>
+
+    <footer class="page-footer">
+      <strong>Preço Certo</strong>
+      <span>Uma ferramenta educativa e gratuita para apoiar pequenos empreendedores. by All_Kts</span>
+    </footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
